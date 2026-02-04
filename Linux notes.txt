@@ -1,0 +1,96 @@
+ls
+pwd
+cd
+mkdir
+rmdir
+touch
+cat
+wc
+more
+less
+head
+tail
+sort
+date
+cal
+uname
+uptime
+last
+history
+who
+whoami
+cp
+mv
+tar
+crontab
+cmp
+diff
+gzip
+guzip
+awk
+
+1. commands which are accessing file content?
+standard input commands
+
+cat
+sort
+head
+tail
+more
+less
+awk
+cmp
+diff
+
+
+2. commands which are accessing file or dir name?
+command line arguments commands
+mkdir
+rmdir
+rm
+cd
+mv
+cp
+touch
+ls
+
+3. Commands which are not accessing file or die and also file name or dir name?
+date
+cal
+uname
+uptime
+who
+whoami
+history
+
+| -- pipe symbol
+Output of fist command will be given to input of next command
+we can pass output of first command as a file content, not file or dir, so we can use only standard input commands after pipe.
+if i want to pass output of first command as a file or dir name then i should use xargs keyword.
+
+1. command to display first five lines in a file?
+head -5 file1.txt
+
+2. command to display last five lines in a file?
+tail -10 file name
+
+3. command to display last executed commands?
+history
+
+4. command to display last 10 executed commands?
+history | tail -10
+
+5. command to display 6th to 10th line in a file?
+head -10 f1.txt | tail -5
+
+5. command to display 6th line in a file?
+head -6 f1.txt | tail -1
+
+6. command to redirect of pwd command to a file?
+pwd | cat > a.txt
+
+7. when i use ls -l command how to take only size of the dir or file?
+ls -l | awk '{print $5}
+
+8. i have a file called a.txt, a.txt files contain list of file names, i want to check files are located in the correct dir?
+cat a.txt | xargs ls
